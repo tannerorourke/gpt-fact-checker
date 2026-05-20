@@ -1,0 +1,17 @@
+[project]
+name = "gpt-4-fact-checker"
+version = "0.5.0"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.6.0",
+    "numpy",    
+    "nltk",
+    "pandas",
+    "spacy",
+    "tqdm",
+    "transformers",
+    "scikit-learn",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]

@@ -5,7 +5,8 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from typing import List, Dict
 from tqdm import tqdm
 import argparse
-from factcheck import *
+
+from src.factcheck import *
 
 
 def _parse_args():
@@ -13,7 +14,7 @@ def _parse_args():
     parser.add_argument('--mode', type=str, required=True, help="choose from [random', 'always_entail', 'word_overlap', 'parsing', 'entailment]")
     # parser.add_argument('--labels_path', type=str, default="data/labeled_ChatGPT.jsonl", help="path to the labels")
     parser.add_argument('--labels_path', type=str, default="data/dev_labeled_ChatGPT.jsonl", help="path to the labels")
-    parser.add_argument('--passages_path', type=str, default="data/passages_bm25_ChatGPT_humfacts.jsonl", help="path to the passages retrieved for the ChatGPT human-labeled facts")
+    parser.add_argument('--passages_path', type=str, default="data/passages_bm25_chat-gpt_human-facts.jsonl", help="path to the passages retrieved for the ChatGPT human-labeled facts")
     parser.add_argument('--cuda', dest='cuda', default=False, action='store_true', help='skip printing output on the test set')
     args = parser.parse_args()
     return args
